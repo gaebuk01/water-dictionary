@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하수악취 용어사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@400;500&display=swap">
+<style>
+/* VOICE everyday reference tool, calm and friendly
+   IDEA a soft-lit public guidebook cover: pastel light washing over a centred title, then clean white index cards
+   PICTURE the hero wash of blue, sky and pale-yellow light with the large search pill at its centre
+   COLOUR mist grey ground, ink #191f28, blue #3182f6, sky #a7d3ff, pale yellow #f4ecb0; night #0d121c with navy light
+   TYPE Noto Sans KR 800 for the title, Noto Sans KR + Outfit for text and codes
+   LAYOUT centred hero (title, subtitle, search, tab pills); below, centred section heading then results cards | synonym card; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#0d121c);--ink:light-dark(#191f28,#e9edf5);--mut:light-dark(#6b7684,#98a3b6);--line:light-dark(#e6e9ee,#242d3d);--card:light-dark(#ffffff,#161d2a);--pale:light-dark(#e9f2ff,#1a2539);--link:light-dark(#2f6fe0,#79b0ff);--mark:light-dark(#d4e6ff,#27457a);--box:light-dark(#ffffff,#1b2332);--pill:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.07));--b1:light-dark(#69adff,#1d4ea6);--b2:light-dark(#a9d5ff,#163a72);--b3:light-dark(#f6edb0,#3d3a22);--h0:light-dark(#d7e9ff,#0e192e);--sh:light-dark(0 6px 24px rgba(40,80,160,.08),0 6px 24px rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:"Outfit","Noto Sans KR",sans-serif}
+.hero{position:relative;text-align:center;padding:clamp(48px,8vw,96px) max(5vw,16px) 40px;background:radial-gradient(38% 75% at 12% 25%,var(--b1),transparent 70%),radial-gradient(42% 80% at 62% 0%,var(--b2),transparent 70%),radial-gradient(34% 70% at 100% 55%,var(--b3),transparent 72%),radial-gradient(30% 60% at 40% 100%,var(--b2),transparent 70%),var(--h0)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+h1{font-size:clamp(38px,6.4vw,68px);line-height:1.05;letter-spacing:-.035em;margin:0;font-weight:800;text-wrap:balance}
+.tagline{margin:14px 0 0;font-size:clamp(16px,2vw,19px);font-weight:500}
+.stat{display:block;margin-top:6px;color:var(--mut);font-size:14px}
+.box{display:flex;align-items:center;background:var(--box);border-radius:30px;padding:0 8px 0 22px;max-width:720px;margin:30px auto 0;box-shadow:0 10px 30px rgba(30,70,150,.14)}
+.box svg{flex:none;color:var(--link)}
+#q{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;padding:14px 12px;min-height:60px}
+#q::placeholder{color:var(--mut)}
+#clear{flex:none;border:0;background:none;color:var(--mut);font-size:22px;width:44px;height:44px;border-radius:50%;cursor:pointer}
+#clear:hover{background:var(--pale)}
+.box:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 45%,transparent),0 10px 30px rgba(30,70,150,.14)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{border:0;background:var(--pill);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border-radius:14px;cursor:pointer;min-height:42px;backdrop-filter:blur(6px)}
+.chip b{font-weight:400;color:var(--mut);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--link);color:light-dark(#fff,#0d121c)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.75}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--link) 55%,transparent);outline-offset:2px}
+main{padding:28px max(5vw,16px) 72px}
+.head{text-align:center;margin-bottom:26px}
+.head h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:800}
+#info{color:var(--mut);font-size:15px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.res{background:var(--card);border-radius:20px;padding:20px 24px;margin-bottom:12px;box-shadow:var(--sh)}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.src i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.res h3{margin:4px 0 0;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.res h3 button{all:unset;cursor:pointer;color:var(--ink)}
+.res h3 button:hover{color:var(--link)}
+.sub{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.desc{margin:6px 0 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{font-size:13px;background:var(--pale);padding:3px 10px;border-radius:8px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:14px 0 0;padding:14px 16px;background:var(--pale);border-radius:14px;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.more{display:block;margin:20px auto;font:inherit;font-size:15px;font-weight:500;padding:10px 24px;min-height:46px;border:0;background:var(--card);color:var(--link);border-radius:16px;cursor:pointer;box-shadow:var(--sh)}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:24px 0}
+.pager button{font:inherit;font-size:15px;border:0;background:var(--card);color:var(--link);min-width:46px;min-height:44px;padding:0 14px;border-radius:14px;cursor:pointer;box-shadow:var(--sh)}
+.pager button:disabled{color:var(--mut);cursor:default;opacity:.55}
+.pager label{font-size:15px;color:var(--mut);white-space:nowrap}
+.pager input{font:inherit;font-size:16px;width:5.5em;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+#tolist{margin-top:10px}
+.dym{font-size:17px;margin:12px 0}
+aside{position:sticky;top:16px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+aside h2{margin:0;padding:18px 20px 14px;font-size:19px;font-weight:800;background:radial-gradient(60% 120% at 0% 0%,color-mix(in srgb,var(--b2) 55%,transparent),transparent 70%),radial-gradient(50% 120% at 100% 0%,color-mix(in srgb,var(--b3) 60%,transparent),transparent 70%)}
+aside section{padding:14px 20px;border-top:1px solid var(--line)}
+aside h4{margin:0 0 8px;font-size:15px;font-weight:700}
+aside h4 small{font-weight:400;color:var(--mut);font-size:13px;margin-left:4px}
+.note{font-size:13px;color:var(--mut);margin:0}
+.ln{font-size:14px;margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font:inherit;font-size:14px;border:0;background:var(--pale);color:var(--link);padding:6px 12px;border-radius:10px;cursor:pointer;min-height:34px}
+.tg:hover{background:var(--mark)}
+.dec{font-size:17px;margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dec .unk{color:var(--mut);background:transparent;outline:1px dashed var(--line)}
+.rel{list-style:none;margin:0;padding:0}
+.rel li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.rel li:first-child{border-top:0}
+.rel button{all:unset;cursor:pointer;color:var(--link)}
+.rel span{color:var(--mut);font-size:13px;text-align:right;overflow-wrap:anywhere}
+.load{padding:30px 0;text-align:center}
+.bar{height:6px;background:var(--pale);border-radius:3px;overflow:hidden;max-width:420px;margin:10px auto 0}
+.bar i{display:block;height:100%;width:0;background:var(--link);transition:width .2s}
+.empty{padding:24px 0;color:var(--mut)}
+@media(max-width:960px){.listing aside{display:none}.grid{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}.rel li:nth-child(n+6),.tags .tg:nth-child(n+7){display:none}}
+@media(max-width:600px){#q{font-size:17px}.res{padding:16px 18px}.res h3{font-size:19px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>하수악취 용어사전</h1>
+  <p class="tagline">하수·악취·물 분야 표준 용어를 한곳에서 찾아보세요</p>
+  <span class="stat" id="stat">표준단어 · 도메인 · 코드 · 용어 · 하수악취 용어</span>
+  <form class="box" id="f" role="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="단어, 용어, 영문약어, 코드를 검색하세요" aria-label="검색어">
+    <button type="button" id="clear" aria-label="검색어 지우기">×</button>
+  </form>
+  <div class="chips" id="chips" role="group" aria-label="탭 선택"></div>
+</div></header>
+<main><div class="wrap head"><h2 id="rh">검색 결과</h2><p id="info">&nbsp;</p><button type="button" class="tg" id="tolist" hidden>전체 목록 보기</button></div><div class="wrap grid">
+  <div id="results"><div class="load" id="load">데이터를 불러오는 중… <span id="lp">0</span> / 8.5 MB<div class="bar"><i id="lb"></i></div></div></div>
+  <aside id="side" aria-label="유사어 찾기"><h2>유사어 찾기</h2><div id="syn"><section><p class="note">검색하면 파일의 동의어, 비슷한 글자, 같은 구성 단어를 여기에 보여 줍니다.</p></section></div></aside>
+</div></main>
+<script>
+{
+const SRC=[
+ {k:'w',f:'data/words.json',lab:'표준단어',col:'#1240e0',size:858217},
+ {k:'d',f:'data/domains.json',lab:'도메인',col:'#0f8a6a',size:239515},
+ {k:'c',f:'data/codes.json',lab:'코드',col:'#b8650a',size:2840106},
+ {k:'t',f:'data/terms.json',lab:'용어',col:'#7a2fbf',size:4528794},
+ {k:'s',f:'data/sewer.json',lab:'하수악취 용어',col:'#c22a4c',size:32365}];
+const LABELS={
+ w:[['n','단어명'],['a','영문약어'],['e','영문명'],['d','설명'],['f','형식단어 여부'],['g','도메인분류'],['s','이음동의어'],['x','금칙어'],['o','출처'],['u','변경일']],
+ d:[['n','도메인명'],['e','영문명'],['t','데이터타입'],['l','길이'],['g','도메인그룹'],['ct','코드유형'],['k','분류어'],['d','설명'],['sy','시스템명'],['p','이전 표준'],['m','비고']],
+ c:[['dm','도메인명'],['de','도메인 영문명'],['c','코드'],['n','코드명'],['pc','상위코드'],['pn','상위코드명'],['us','사용여부'],['d','설명'],['o','출처']],
+ t:[['n','용어명'],['e','영문명'],['dm','도메인명'],['st','표준여부'],['d','설명'],['sf','저장형식'],['ef','표현형식'],['av','허용값'],['o','출처'],['p','이전 표준'],['m','비고']],
+ s:[['n','용어'],['pt','구성단어'],['e','영문명'],['g','도메인그룹'],['dm','도메인명'],['t','데이터타입'],['l','자릿수'],['m','비고'],['tc','테이블/컬럼']]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const low=s=>String(s||'').toLowerCase();
+const PAGE=50;
+let items=[],tab='all',page=0,listAll=[],lastQ='',lastHits=[],open=new Set();
+const nameIdx=new Map(),wordByName=new Map(),wordsByEn=new Map(),oldMap=new Map(),forbMap=new Map(),compIdx=new Map(),termNames=new Set();
+let maxWordLen=1,vocabKo=null,vocabEn=null;
+
+function mk(si,r){
+  const k=SRC[si].k;let name=r.n||'',en='',x='',d=r.d||'';
+  if(k==='w'){en=[r.a,r.e].filter(Boolean).join(' · ');x=[r.s,r.x,r.g].join(' ');}
+  else if(k==='d'){en=r.e||'';x=[r.g,r.k,r.p,r.t].join(' ');}
+  else if(k==='c'){name=r.n||r.c;en=[r.dm,r.c?'코드 '+r.c:'',r.de].filter(Boolean).join(' · ');x=[r.dm,r.pn,r.pc].join(' ');}
+  else if(k==='t'){en=r.e||'';x=[r.dm,r.p].join(' ');}
+  else {en=r.e||'';x=[r.dm,r.g,(r.pt||[]).join(' ')].join(' ');}
+  return {s:si,r,name,en,nL:low(name),eL:low(k==='c'?r.c+' '+(r.de||''):en),x:low(x),dL:low(d),cv:k==='c'?low(r.c):''};
+}
+function addOld(txt,cur,lab){
+  for(const p of String(txt||'').split(/[,;\n]+/)){
+    const [a,b]=p.split('/').map(v=>v&&v.trim());
+    if(b&&b.length>1)oldMap.set(low(b),{cur,lab,old:p.trim()});
+    if(a&&a!==cur&&!/\s/.test(a))oldMap.set(low(a),{cur,lab,old:p.trim()});
+  }
+}
+function index(){
+  for(const it of items){
+    if(!nameIdx.has(it.nL))nameIdx.set(it.nL,[]);nameIdx.get(it.nL).push(it);
+    const k=SRC[it.s].k,r=it.r;
+    if(k==='w'){
+      if(!wordByName.has(r.n))wordByName.set(r.n,[]);wordByName.get(r.n).push(r);
+      maxWordLen=Math.max(maxWordLen,r.n.length);
+      if(r.e){const e=low(r.e);if(!wordsByEn.has(e))wordsByEn.set(e,[]);wordsByEn.get(e).push(r.n);}
+      addOld(r.s,r.n,'표준단어');
+      for(const t of String(r.x||'').split(/[,;]+/)){const v=t.trim();if(v)forbMap.set(low(v),r.n);}
+    }else if(k==='t'||k==='d'){addOld(r.p,r.n,SRC[it.s].lab);}
+    if(k==='t'||k==='s'||k==='d')termNames.add(r.n);
+  }
+  for(const it of items){
+    const k=SRC[it.s].k;if(k!=='t'&&k!=='s'&&k!=='d')continue;
+    const seen=new Set();
+    for(const p of segment(it.name))if(p.known&&p.w!==it.name&&!seen.has(p.w)){seen.add(p.w);if(!compIdx.has(p.w))compIdx.set(p.w,[]);compIdx.get(p.w).push(it);}
+  }
+}
+// 가장 적은 조각으로 표준단어 분해 (모르는 글자는 벌점)
+function segment(s){
+  s=String(s||'').replace(/\s+/g,'');const n=s.length;if(!n)return[];
+  const best=new Array(n+1).fill(Infinity),prev=new Array(n+1);best[0]=0;
+  for(let i=0;i<n;i++){if(best[i]===Infinity)continue;
+    for(let L=1;L<=Math.min(maxWordLen,n-i);L++){const w=s.substr(i,L),kn=wordByName.has(w);
+      if(!kn&&L>1)continue;const c=best[i]+(kn?1:10+0.001*(n-i));if(c<best[i+L]){best[i+L]=c;prev[i+L]=[i,kn];}}}
+  const out=[];let j=n;while(j>0){const [i,kn]=prev[j];out.unshift({w:s.slice(i,j),known:kn});j=i;}
+  const m=[];for(const p of out){const l=m[m.length-1];if(!p.known&&l&&!l.known)l.w+=p.w;else m.push({...p});}
+  return m;
+}
+function jamo(s){let o='';for(const ch of s){const c=ch.charCodeAt(0)-0xAC00;if(c>=0&&c<11172){o+=String.fromCharCode(0x1100+Math.floor(c/588),0x1161+Math.floor(c%588/28));if(c%28)o+=String.fromCharCode(0x11A7+c%28);}else o+=ch;}return o;}
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const c=[i];let mn=i;
+    for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<mn)mn=c[j];}
+    if(mn>max)return max+1;p=c;}
+  return p[b.length];
+}
+function fuzzy(q){
+  const ko=/[가-힣]/.test(q);
+  if(ko&&!vocabKo)vocabKo=[...nameIdx.keys()].filter(v=>/[가-힣]/.test(v)).map(v=>[v,jamo(v)]);
+  if(!ko&&!vocabEn){const m=new Map();for(const it of items){const k=SRC[it.s].k;
+    const vs=k==='w'?[it.r.a,it.r.e]:k==='c'?[]:[it.r.e];for(const v of vs)if(v&&!m.has(low(v)))m.set(low(v),v);}vocabEn=[...m.entries()].map(([l,v])=>[l,l,v]);}
+  const qq=ko?jamo(q):low(q),max=qq.length<=4?1:qq.length<=9?2:3,out=[];
+  for(const e of (ko?vocabKo:vocabEn)){if(e[0]===low(q))continue;const d=lev(qq,e[1],max);if(d<=max)out.push([d,e[2]||e[0]]);}
+  out.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length);
+  return out.slice(0,10).map(o=>o[1]);
+}
+function score(it,t){
+  if(it.nL===t)return 100;
+  if(it.cv&&it.cv===t)return 88;
+  if(it.eL===t||it.eL.split(/[\s·]+/).includes(t))return 90;
+  if(it.nL.startsWith(t))return 80;
+  if(it.nL.includes(t))return 60;
+  if(it.eL.includes(t))return 50;
+  if(it.x.includes(t))return 35;
+  if(it.dL.includes(t))return 20;
+  return 0;
+}
+function search(q){
+  const toks=low(q).split(/\s+/).filter(Boolean);if(!toks.length)return[];
+  const out=[];
+  for(const it of items){let s=0;for(const t of toks){const v=score(it,t);if(!v){s=0;break;}s+=v;}if(s)out.push([s,it]);}
+  out.sort((a,b)=>b[0]-a[0]||a[1].name.length-b[1].name.length||a[1].s-b[1].s);
+  return out.map(o=>o[1]);
+}
+function hl(text,toks){
+  text=String(text??'');if(!toks.length||!text)return esc(text);
+  const re=new RegExp('('+toks.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  return text.split(re).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('');
+}
+function snip(d,toks){
+  if(d.length<=170)return d;const l=low(d);let i=-1;for(const t of toks){i=l.indexOf(t);if(i>=0)break;}
+  const st=Math.max(0,Math.min(i-60,d.length-170));return (st?'…':'')+d.substr(st,170)+(st+170<d.length?'…':'');
+}
+function meta(it){
+  const r=it.r,k=SRC[it.s].k,m=[];
+  if(k==='w'){if(r.f==='Y')m.push('형식단어');if(r.o)m.push(r.o);}
+  if(k==='d'){if(r.t)m.push(r.t+(r.l?'('+r.l+')':''));if(r.g)m.push(r.g);if(r.ct)m.push(r.ct);}
+  if(k==='c'){if(r.pn)m.push('상위: '+r.pn);if(r.us)m.push(r.us);}
+  if(k==='t'){if(r.dm)m.push(r.dm);if(r.sf)m.push(r.sf);}
+  if(k==='s'){if(r.dm)m.push(r.dm);if(r.tc)m.push(r.tc);if(r.pt&&r.pt.length>1)m.push(r.pt.join(' + '));}
+  return m.map(v=>'<span>'+esc(v)+'</span>').join('');
+}
+function detail(it){
+  return '<dl>'+LABELS[SRC[it.s].k].filter(([f])=>it.r[f]&&String(it.r[f]).length).map(([f,l])=>'<dt>'+esc(l)+'</dt><dd>'+esc(Array.isArray(it.r[f])?it.r[f].join(' + '):it.r[f])+'</dd>').join('')+'</dl>';
+}
+function renderChips(hits){
+  const cnt=SRC.map(()=>0);for(const h of hits)cnt[h.s]++;
+  const all=lastQ?hits.length:items.length;
+  $('chips').innerHTML=[['all','전체',all]].concat(SRC.map((s,i)=>[s.k,s.lab,lastQ?cnt[i]:countSrc[i]])).map(([k,l,n])=>
+    '<button type="button" class="chip" data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+esc(l)+'<b>'+n.toLocaleString('ko-KR')+'</b></button>').join('');
+}
+let countSrc=[0,0,0,0,0];
+function renderResults(){
+  const q=lastQ,toks=low(q).split(/\s+/).filter(Boolean);
+  const base=q?lastHits:listAll,hits=tab==='all'?base:base.filter(h=>SRC[h.s].k===tab);
+  const el=$('results'),lab=tab==='all'?'전체':SRC.find(x=>x.k===tab).lab;
+  const pages=Math.max(1,Math.ceil(hits.length/PAGE));if(page>=pages)page=pages-1;
+  if(q){$('rh').textContent='‘'+q+'’ 검색 결과';$('info').textContent=hits.length.toLocaleString('ko-KR')+'개 항목을 찾았습니다'+(tab!=='all'?' · '+lab:'');}
+  else{$('rh').textContent=lab+' 목록';$('info').textContent=hits.length.toLocaleString('ko-KR')+'개 · '+(tab==='c'?'도메인별 정렬':tab==='all'?'탭별 가나다순':'가나다순');}
+  $('tolist').hidden=!q;
+  let h='';
+  if(q&&!hits.length){const f=fuzzy(q.replace(/\s+/g,''));h+='<p class="empty">‘'+esc(q)+'’에 맞는 항목이 없습니다.</p>'+(f.length?'<p class="dym">이것을 찾으셨나요? '+f.slice(0,4).map(v=>'<button class="tg" data-q="'+esc(v)+'">'+esc(v)+'</button>').join(' ')+'</p>':'');}
+  h+=hits.slice(page*PAGE,(page+1)*PAGE).map(it=>{const id=it.id;const S=SRC[it.s];
+    return '<article class="res"><div class="src"><i style="background:'+S.col+'"></i>'+esc(S.lab)+'</div>'+
+    '<h3><button data-open="'+id+'" aria-expanded="'+open.has(id)+'">'+hl(it.name,toks)+'</button></h3>'+
+    (it.en?'<div class="sub en">'+hl(it.en,toks)+'</div>':'')+
+    (it.r.d?'<p class="desc">'+hl(snip(it.r.d,toks),toks)+'</p>':'')+
+    '<div class="meta">'+meta(it)+'</div>'+(open.has(id)?detail(it):'')+'</article>';}).join('');
+  if(pages>1)h+='<nav class="pager" aria-label="쪽 이동"><button data-pg="first" '+(page?'':'disabled')+' aria-label="첫 쪽">«</button><button data-pg="prev" '+(page?'':'disabled')+'>이전</button>'+
+    '<label><input id="pgn" type="number" min="1" max="'+pages+'" value="'+(page+1)+'" aria-label="쪽 번호"> / '+pages.toLocaleString('ko-KR')+'쪽</label>'+
+    '<button data-pg="next" '+(page<pages-1?'':'disabled')+'>다음</button><button data-pg="last" '+(page<pages-1?'':'disabled')+' aria-label="마지막 쪽">»</button></nav>';
+  el.innerHTML=h;
+  $('pgn')?.addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>=1&&v<=pages){page=v-1;open=new Set();renderResults();topOfList();}});
+}
+function topOfList(){const y=$('rh').getBoundingClientRect().top+window.scrollY-12;if(window.scrollY>y)window.scrollTo({top:y});}
+const tag=(v,cls)=>'<button class="tg'+(cls?' '+cls:'')+'" data-q="'+esc(v)+'">'+esc(v)+'</button>';
+function renderSyn(){
+  const q=lastQ.trim(),el=$('syn');
+  if(!q){el.innerHTML='<section><p class="note">전체 목록을 보고 있습니다. 검색하면 파일의 동의어, 비슷한 글자, 같은 구성 단어를 여기에 보여 줍니다.</p></section>';return;}
+  const qL=low(q),qs=q.replace(/\s+/g,''),parts=/[가-힣]/.test(qs)?segment(qs):[],known=parts.filter(p=>p.known).map(p=>p.w);
+  // 1. 파일 동의어
+  const L=[];
+  const o=oldMap.get(qL);if(o&&low(o.cur)!==qL)L.push('<p class="ln">이전 표준 표기 <b>'+esc(o.old)+'</b> → 현재 '+esc(o.lab)+' '+tag(o.cur)+'</p>');
+  const fb=forbMap.get(qL);if(fb)L.push('<p class="ln">‘'+esc(q)+'’는 금칙어입니다. 표준단어 '+tag(fb)+' 를 쓰세요.</p>');
+  const seenW=new Set(),wl=wordByName.has(qs)?[qs]:known;
+  for(const w of wl){if(seenW.has(w))continue;seenW.add(w);
+    for(const r of wordByName.get(w)||[]){
+      const sy=r.e?(wordsByEn.get(low(r.e))||[]).filter(v=>v!==w):[];
+      if(sy.length)L.push('<p class="ln"><b>'+esc(w)+'</b> <span class="en">('+esc(r.e)+')</span> 와 영문명이 같은 단어<br>'+[...new Set(sy)].map(v=>tag(v)).join(' ')+'</p>');
+      if(r.x)L.push('<p class="ln"><b>'+esc(w)+'</b> 의 금칙어: '+esc(r.x)+'</p>');
+    }}
+  for(const it of nameIdx.get(qL)||[]){if(it.r.p)L.push('<p class="ln"><b>'+esc(it.name)+'</b> 이전 표준: <span class="en">'+esc(it.r.p)+'</span></p>');
+    if(SRC[it.s].k==='w'&&it.r.s&&!it.r.s.startsWith(it.name+'/'))L.push('<p class="ln"><b>'+esc(it.name)+'</b> 이음동의어: '+esc(it.r.s)+'</p>');}
+  if(parts.length>1){const alt=new Set();
+    parts.forEach((p,i)=>{if(!p.known)return;for(const r of wordByName.get(p.w)||[]){for(const s of (r.e?wordsByEn.get(low(r.e)):[])||[]){if(s===p.w)continue;
+      const nm=parts.map((x,j)=>j===i?s:x.w).join('');if(termNames.has(nm))alt.add(nm);}}});
+    if(alt.size)L.push('<p class="ln">같은 뜻의 단어로 바꾼 표준 용어<br>'+[...alt].slice(0,12).map(v=>tag(v)).join(' ')+'</p>');}
+  let h='<section><h4>파일의 동의어·관련 표준</h4>'+(L.length?[...new Set(L)].join(''):'<p class="note">이 검색어에 등록된 동의어·이전 표준·금칙어가 없습니다.</p>')+'</section>';
+  // 2. 비슷한 글자
+  const fz=fuzzy(qs);
+  h+='<section><h4>비슷한 글자 <small>오타·철자 차이</small></h4>'+(fz.length?'<div class="tags">'+fz.map(v=>tag(v)).join('')+'</div>':'<p class="note">비슷한 표기가 없습니다.</p>')+'</section>';
+  // 3. 같은 구성 단어
+  h+='<section><h4>같은 구성 단어</h4>';
+  if(!parts.length){h+='<p class="note">한글 검색어에서만 표준단어로 분해합니다.</p></section>';el.innerHTML=h;return;}
+  h+='<div class="dec">'+parts.map(p=>p.known?tag(p.w):'<span class="tg unk" title="표준단어 아님">'+esc(p.w)+'</span>').join('<span>+</span>')+'</div>';
+  let rel=[],head='';
+  if(known.length===1){const w=known[0];rel=(compIdx.get(w)||[]).concat(subPool().filter(it=>it.name.includes(w))).filter(it=>it.nL!==qL);
+    rel=[...new Map(rel.map(it=>[it.name,it])).values()].sort((a,b)=>a.name.length-b.name.length||a.name.localeCompare(b.name,'ko'));
+    head='‘'+esc(w)+'’가 들어간 용어·도메인 '+rel.length.toLocaleString('ko-KR')+'개';}
+  else if(known.length>1){const sc=new Map();
+    for(const w of new Set(known))for(const it of compIdx.get(w)||[]){if(it.nL===qL)continue;const e=sc.get(it.name)||[0,it];e[0]++;sc.set(it.name,e);}
+    rel=[...sc.values()].sort((a,b)=>b[0]-a[0]||Math.abs(a[1].name.length-qs.length)-Math.abs(b[1].name.length-qs.length)).map(e=>e[1]);
+    head='구성 단어를 함께 쓰는 용어 '+rel.length.toLocaleString('ko-KR')+'개';}
+  if(rel.length)h+='<p class="note" style="margin-bottom:6px">'+head+'</p><ul class="rel">'+rel.slice(0,14).map(it=>'<li><button data-q="'+esc(it.name)+'">'+esc(it.name)+'</button><span class="en">'+esc(it.r.e||SRC[it.s].lab)+'</span></li>').join('')+'</ul>';
+  else h+='<p class="note">구성 단어가 같은 다른 용어가 없습니다.</p>';
+  el.innerHTML=h+'</section>';
+}
+let pool=null;const subPool=()=>pool||(pool=items.filter(it=>'tds'.includes(SRC[it.s].k)));
+function run(q){
+  lastQ=q.trim();page=0;document.body.classList.toggle('listing',!lastQ);open=new Set();lastHits=lastQ?search(lastQ):[];
+  renderChips(lastHits);renderResults();renderSyn();
+  try{localStorage.setItem('swd-q',lastQ);}catch(e){}
+}
+function go(q){$('q').value=q;run(q);window.scrollTo({top:0});}
+let tm;
+$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>items.length&&run(e.target.value),160);});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(items.length)run($('q').value);});
+$('clear').addEventListener('click',()=>{$('q').value='';$('q').focus();if(items.length)run('');});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;page=0;open=new Set();renderChips(lastHits);renderResults();});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-q]');if(g&&!g.classList.contains('unk')){go(g.dataset.q);return;}
+  const op=e.target.closest('[data-open]');if(op){const id=+op.dataset.open;open.has(id)?open.delete(id):open.add(id);renderResults();return;}
+  const pg=e.target.closest('[data-pg]');if(pg){const n=Math.ceil((lastQ?(tab==='all'?lastHits:lastHits.filter(h=>SRC[h.s].k===tab)):(tab==='all'?listAll:listAll.filter(h=>SRC[h.s].k===tab))).length/PAGE);const a=pg.dataset.pg;page=a==='first'?0:a==='last'?n-1:a==='prev'?page-1:page+1;open=new Set();renderResults();topOfList();return;}
+  if(e.target.closest('#tolist')){go('');return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus();}});
+async function load(){
+  const total=SRC.reduce((a,s)=>a+s.size,0);let got=0;
+  const upd=()=>{$('lp').textContent=(got/1048576).toFixed(1);$('lb').style.width=Math.min(100,got/total*100)+'%';};
+  const texts=await Promise.all(SRC.map(async s=>{
+    const res=await fetch(s.f);if(!res.ok)throw new Error(s.f);
+    if(!res.body)return res.text();
+    const rd=res.body.getReader(),ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;upd();}
+    const all=new Uint8Array(ch.reduce((a,c)=>a+c.length,0));let o=0;for(const c of ch){all.set(c,o);o+=c.length;}
+    return new TextDecoder().decode(all);}));
+  texts.forEach((t,si)=>{const a=JSON.parse(t);countSrc[si]=a.length;for(const r of a){const it=mk(si,r);it.id=items.length;items.push(it);}});
+  index();
+  const coll=new Intl.Collator('ko');
+  listAll=SRC.flatMap((S,si)=>{const a=items.filter(it=>it.s===si);if(S.k!=='c')a.sort((x,y)=>coll.compare(x.name,y.name));return a;});
+  $('stat').textContent='5개 탭 · '+items.length.toLocaleString('ko-KR')+'개 항목';
+  let q0='';try{const v=localStorage.getItem('swd-q');if(v)q0=v;}catch(e){}
+  $('q').value=q0;run(q0);
+}
+load().catch(err=>{$('results').innerHTML='<p class="empty">데이터를 불러오지 못했습니다 ('+esc(err.message)+'). 새로고침해 주세요.</p>';});
+}
+</script>
+</body>
+</html>
